@@ -1,0 +1,3 @@
+ok - fm-pr-merge records pr= and pr_head= for a verified GitHub merge
+ok - fm-pr-merge propagates a real merge failure without silently succeeding
+ok - fm-pr-merge accepts and accurately reports a GitHub merge-queue entry

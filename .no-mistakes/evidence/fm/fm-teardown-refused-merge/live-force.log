@@ -1,0 +1,17 @@
+== S1: main diverged; merge refused, piped through tail so its status is hidden, then teardown chained
+$ fm-merge-local.sh task-x1 2>&1 | tail -n1 ; fm-teardown.sh task-x1
+Have the crewmate rebase fm/task-x1 onto main, then retry.
+(pipeline status: 0)
+meta record: last_merge_attempt=refused 1795811253 fm-merge-local exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.FRmHau
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: the latest merge attempt for task task-x1 was refused (recorded: 1795811253 fm-merge-local exit=1), and nothing shows its work landed since.
+Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+teardown rc=1
+task record still present: yes; worktree present: yes
+
+== S3: captain OK'd discard: fm-teardown.sh task-x1 --force
+teardown --force rc=0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.FRmHau
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+task record still present: no

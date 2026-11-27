@@ -1,0 +1,7 @@
+ok - a refused local-only merge blocks cleanup until the work is on local main
+ok - a git lock during the refused-merge check retries instead of refusing
+ok - --force still overrides a refused merge attempt
+ok - a refused PR merge blocks cleanup of a pushed branch until its content lands
+ok - a later merged attempt supersedes an earlier refusal
+ok - local-only worktree with work merged into local main is torn down (no regression)
+ok - local-only worktree with truly unpushed work is refused (safety preserved)

@@ -1,0 +1,26 @@
+== S1: main diverged; merge refused, piped through tail so its status is hidden, then teardown chained
+$ fm-merge-local.sh task-x1 2>&1 | tail -n1 ; fm-teardown.sh task-x1
+Have the crewmate rebase fm/task-x1 onto main, then retry.
+(pipeline status: 0)
+meta record: last_merge_attempt=refused 1795811233 fm-merge-local exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.YRRS0p
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: the latest merge attempt for task task-x1 was refused (recorded: 1795811233 fm-merge-local exit=1), and nothing shows its work landed since.
+Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+teardown rc=1
+task record still present: yes; worktree present: yes
+
+== S2: default restored, merge re-run and lands; teardown now allowed
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+merged fm/task-x1 into local main (d2152677c7825e23e2efb8295a52d50771f58195 -> ab08d7f) in /tmp/fm-lab.YRRS0p/projects/demo
+meta record: last_merge_attempt=merged 1795811236 fm-merge-local
+main contains X: yes
+teardown rc=0
+error: unexpected argument '-3' found
+
+  tip: to pass '-3' as a value, use '-- -3'
+
+Usage: tail [OPTION]... [FILE]...
+
+For more information, try '--help'.
+task record still present: no
