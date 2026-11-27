@@ -1,0 +1,46 @@
+=== Scenario A: refused local merge hidden by a pipe, then chained teardown ===
+$ '{run-worktree}/bin/fm-merge-local.sh' task-a 2>&1 | tail -n1; '{run-worktree}/bin/fm-teardown.sh' task-a
+Have the crewmate rebase fm/task-a onto main, then retry.
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.WBsNjX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: the latest merge attempt for task task-a was refused (recorded: 1795768530 fm-merge-local exit=1), and nothing shows its work landed since.
+Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+[exit=1]
+meta after: 10
+last_merge_attempt=refused 1795768530 fm-merge-local exit=1
+worktree exists after: yes
+work on local main: no
+
+=== Scenario B: restore main, re-merge succeeds, teardown proceeds ===
+$ '{run-worktree}/bin/fm-merge-local.sh' task-a; grep '^last_merge_attempt=' '/tmp/fm-lab.WBsNjX/state/task-a.meta'; '{run-worktree}/bin/fm-teardown.sh' task-a
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+merged fm/task-a into local main (0858fb594ce805530f4a971a2277937906372d03 -> 092967e) in /tmp/fm-lab.WBsNjX/projects/task-a/project
+last_merge_attempt=merged 1795768532 fm-merge-local
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.WBsNjX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for task-a: 3019378
+teardown task-a complete (window firstmate:fm-task-a, worktree /tmp/fm-lab.WBsNjX/projects/task-a/wt)
+Backlog: task-a just finished (this home keeps no markdown backlog at /tmp/fm-lab.WBsNjX/data/backlog.md). Update /tmp/fm-lab.WBsNjX/data/backlog.md - move task-a to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0]
+task record after: removed
+
+=== Scenario C: refused merge, then --force discard ===
+$ '{run-worktree}/bin/fm-merge-local.sh' task-c >/dev/null 2>&1; grep '^last_merge_attempt=' '/tmp/fm-lab.WBsNjX/state/task-c.meta'; '{run-worktree}/bin/fm-teardown.sh' task-c --force
+last_merge_attempt=refused 1795768537 fm-merge-local exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.WBsNjX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for task-c: 3025303
+teardown task-c complete (window firstmate:fm-task-c, worktree /tmp/fm-lab.WBsNjX/projects/task-c/wt)
+Backlog: task-c just finished (this home keeps no markdown backlog at /tmp/fm-lab.WBsNjX/data/backlog.md). Update /tmp/fm-lab.WBsNjX/data/backlog.md - move task-c to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0]
+task record after: removed
+
+=== Scenario D: no merge ever attempted (no record), branch only on fork ===
+$ '{run-worktree}/bin/fm-teardown.sh' task-d
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.WBsNjX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for task-d: 3029780
+teardown task-d complete (window firstmate:fm-task-d, worktree /tmp/fm-lab.WBsNjX/projects/task-d/wt)
+Backlog: task-d just finished (this home keeps no markdown backlog at /tmp/fm-lab.WBsNjX/data/backlog.md). Update /tmp/fm-lab.WBsNjX/data/backlog.md - move task-d to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0]
+task record after: removed
