@@ -1,0 +1,12 @@
+=== [base] scenario A: default diverged, merge refused but hidden by a pipe, then teardown
+$ bin/fm-merge-local.sh task-x1 2>&1 | tail -n1 ; bin/fm-teardown.sh task-x1
+Have the crewmate rebase fm/task-x1 onto main, then retry.
+(pipeline status: 0 - refusal hidden)
+meta record: <none>
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.msp78n/home
+teardown: reaping leaked worktree process(es) for task-x1: 1639674
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree /tmp/fm-lab.msp78n/wt)
+Backlog: task-x1 just finished (this home keeps no markdown backlog at /tmp/fm-lab.msp78n/home/data/backlog.md). Update /tmp/fm-lab.msp78n/home/data/backlog.md - move task-x1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+teardown exit=0
+task meta still present: no
+work on main: 0

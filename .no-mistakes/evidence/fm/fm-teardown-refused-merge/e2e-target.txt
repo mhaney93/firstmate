@@ -1,0 +1,26 @@
+=== [target] scenario A: default diverged, merge refused but hidden by a pipe, then teardown
+$ bin/fm-merge-local.sh task-x1 2>&1 | tail -n1 ; bin/fm-teardown.sh task-x1
+Have the crewmate rebase fm/task-x1 onto main, then retry.
+(pipeline status: 0 - refusal hidden)
+meta record: last_merge_attempt=refused 1795824801 fm-merge-local exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.wHnCCL/home
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REFUSED: the latest merge attempt for task task-x1 was refused (recorded: 1795824801 fm-merge-local exit=1), and nothing shows its work landed since.
+Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+teardown exit=1
+task meta still present: yes
+work on main: 0
+=== [target] scenario B: restore default, re-merge succeeds, teardown
+merge exit=0
+meta record: last_merge_attempt=merged 1795824804 fm-merge-local
+teardown exit=0
+task meta still present: no; work on main: 1
+=== [target] scenario C: same refused state as A, teardown --force
+teardown --force exit=0
+task meta still present: no
