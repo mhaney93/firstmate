@@ -115,6 +115,9 @@ ok - ship copy with a nested clone is refused and its bytes stay
 ok - a return that leaves residue names the lost slot and the remaining paths
 ok - a dirty return is reported even when a later teardown step refuses
 ok - a forced secondmate teardown returns a child scout copy with a nested clone clean
+ok - config/reclaim-pool-slots opts a home into destroying a cleanly returned pool slot
+ok - an opted-in destroy that skips a dirty or unmerged slot only warns, never fails teardown
+ok - an unconfigured home never destroys a returned pool slot (opt-in required)
 ok - a forced secondmate teardown warns about a dirty child return and still completes
 ok - secondmate teardown removes that home's pool root and leaves a sibling's untouched
 ok - a return that leaves no readable copy reports the slot as unverified, not clean
@@ -143,39 +146,3 @@ ok - persistent index.lock exhausts retries and refuses without force-removing t
 ok - empty retry wait overrides use the default without aborting teardown
 ok - fractional legacy retry wait remains supported without arithmetic
 ok - teardown records the task's pipeline spend before removing its branch and record
-ok - teardown skips all pipeline-spend recording when the home has not opted in
-ok - teardown records unavailable pipeline spend for an owned ship task whose copy is gone
-ok - a task's own parked no-mistakes run is aborted, not orphaned, before the worker is removed
-ok - a parked run in a resolved workspace no-mistakes home is aborted before the worker is removed
-ok - a run that lands on passed-with-override after abort is still recognized as terminal
-ok - a run that lands on passed-with-skips after abort is still recognized as terminal
-ok - a parked run the pipeline advanced past the task copy is still concluded from the runs ledger, not orphaned
-ok - a ledger row for a different head never authorizes a parked-run abort
-ok - a malformed ledger row never authorizes a parked-run abort
-ok - an impossible ledger date never authorizes a parked-run abort
-ok - a terminal status with a stale gate never reaches ledger cleanup
-ok - an advanced head present locally aborts through the strict rule alone - the ledger fallback stays dormant
-ok - an unresolvable active row with no same-branch anchor is never concluded (conservative refusal)
-ok - an ancestor-only anchor never binds an advanced parked run to this task
-ok - a terminal unfetched-head row is stale history and never concludes a run
-ok - a terminal newest row anchored at this worktree's head never authorizes an abort
-ok - a resolvable diverged newer same-branch row makes every older row stale history; no run is concluded
-ok - consecutive unresolvable rows are ambiguous and never conclude a run
-ok - a ledger-proven continuation is still left alone while the run is autonomously active
-ok - teardown refuses before reap or removal when a task-owned run remains parked
-ok - a different run cannot confirm the targeted abort
-ok - empty post-abort status is not accepted as confirmation
-ok - the CLI's exact run-not-found signal confirms completion
-ok - a parked run on another branch is never aborted by this task's teardown (ownership is precise)
-ok - a task-owned autonomous running step is left alone rather than aborted
-ok - a leaked descendant process rooted under the task's worktree is reaped by teardown, not left surviving
-ok - a leaked descendant process rooted under the task's per-task tasktmp is reaped by teardown too
-ok - missing lsof falls back to reaping the tmux pane process group
-ok - an erroring lsof scan refuses teardown and preserves the task
-ok - a reused pid with a different start time is never force-killed
-ok - an exec change preserves birth identity and the process is reaped
-ok - a process spawned during grace is reaped on a later pass
-ok - persistent leaked processes refuse teardown after bounded retries
-ok - a process exiting during identity lookup does not block teardown
-ok - the run abort and the leaked-process reap both complete before the destructive worktree return
-exit=0

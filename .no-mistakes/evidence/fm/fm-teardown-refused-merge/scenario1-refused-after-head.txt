@@ -1,0 +1,13 @@
+### $ {run-worktree}/bin/fm-merge-local.sh task-x1 2>&1 | tail -n 1 ; echo pipeline-status=$?
+Have the crewmate rebase fm/task-x1 onto main, then retry.
+pipeline-status=0
+### meta last_merge_attempt:
+last_merge_attempt=refused 1796320283 fm-merge-local exit=1
+### $ {run-worktree}/bin/fm-teardown.sh task-x1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-live.MOdvEh/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: the latest merge attempt for task task-x1 was refused (recorded: 1796320283 fm-merge-local exit=1), and nothing shows its work landed since.
+Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+teardown exit=1
+task meta present after teardown: yes
+fix commit on local main: no

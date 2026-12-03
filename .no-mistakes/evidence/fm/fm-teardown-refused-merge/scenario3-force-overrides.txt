@@ -1,0 +1,14 @@
+### $ {run-worktree}/bin/fm-merge-local.sh task-x1 2>&1 | tail -n 1 ; echo pipeline-status=$?
+Have the crewmate rebase fm/task-x1 onto main, then retry.
+pipeline-status=0
+### meta last_merge_attempt:
+last_merge_attempt=refused 1796320299 fm-merge-local exit=1
+### $ {run-worktree}/bin/fm-teardown.sh task-x1 --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-live.1NDhvn/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree /tmp/fm-live.1NDhvn/wt)
+Backlog: task-x1 just finished (this home keeps no markdown backlog at /tmp/fm-live.1NDhvn/lab/data/backlog.md). Update /tmp/fm-live.1NDhvn/lab/data/backlog.md - move task-x1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+teardown exit=0
+task meta present after teardown: no
+fatal: Not a valid object name fm/task-x1
+fix commit on local main: no
