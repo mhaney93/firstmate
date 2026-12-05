@@ -1,0 +1,36 @@
+=== A. BASE (40225729e2a70e8bd9bded6692862ada985e2047) bin/: refused merge hidden by pipe, then teardown ===
+$ fm-merge-local.sh base-task 2>&1 | tail -n 1; fm-teardown.sh base-task 
+Have the crewmate rebase fm/base-task onto main, then retry.
+  (pipeline status hid the merge exit: 0)
+  teardown exit=0
+  meta present: no
+  feature.txt on local main: NO
+
+=== B. CHANGE bin/: same chain ===
+$ fm-merge-local.sh fix-task 2>&1 | tail -n 1; fm-teardown.sh fix-task 
+Have the crewmate rebase fm/fix-task onto main, then retry.
+  (pipeline status hid the merge exit: 0)
+  | REFUSED: the latest merge attempt for task fix-task was refused (recorded: 1796445824 fm-merge-local exit=1), and nothing shows its work landed since.
+  | Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+  teardown exit=1
+  meta present: yes
+  record: last_merge_attempt=refused 1796445824 fm-merge-local exit=1
+  feature.txt on local main: NO
+
+=== C. CHANGE: restore main, re-run the merge (lands), then teardown ===
+$ fm-merge-local.sh fix-task 2>&1 | tail -n 1; fm-teardown.sh fix-task 
+merged fm/fix-task into local main (cff6aaee752cafa3b9b3a53f200453fc5f165ccc -> b53de52) in /tmp/fm-lab.x76O0P/projects/fix-task
+  (pipeline status hid the merge exit: 0)
+  teardown exit=0
+  meta present: no
+  feature.txt on local main: yes
+
+=== D. CHANGE: refused merge, then teardown --force (explicit discard) ===
+$ fm-merge-local.sh force-task 2>&1 | tail -n 1; fm-teardown.sh force-task --force
+Have the crewmate rebase fm/force-task onto main, then retry.
+  (pipeline status hid the merge exit: 0)
+  | teardown force-task complete (window firstmate:fm-force-task, worktree /tmp/fm-lab.x76O0P/wt-force-task)
+  | Backlog: force-task just finished (this home keeps no markdown backlog at /tmp/fm-lab.x76O0P/data/backlog.md). Update /tmp/fm-lab.x76O0P/data/backlog.md - move force-task to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+  teardown exit=0
+  meta present: no
+  feature.txt on local main: NO

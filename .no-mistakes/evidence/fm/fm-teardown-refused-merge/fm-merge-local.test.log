@@ -11,3 +11,7 @@ ok - control-locked done recording skips only the control lock and publishes the
 ok - each landing attempt records its outcome, replacing the previous one
 ok - a refused landing is recorded before the task control lock is released
 FM_TEST_COMPLETE
+
+real	0m10.394s
+user	0m3.163s
+sys	0m2.876s
