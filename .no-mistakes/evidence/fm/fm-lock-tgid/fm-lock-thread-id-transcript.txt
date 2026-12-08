@@ -1,0 +1,36 @@
+Host: 6.18.58.1-microsoft-standard-WSL2
+Other live Claude Code process: pid 1216 comm=claude; its non-leader thread 1220: Tgid:	1216 Pid:	1220 
+kill -0 1220 -> ok; ps -o comm= -p 1220 -> exit 1
+
+=== [BASE e5a756e4] state/.lock pid=1220 (thread id inside a live Claude Code process - issue #9051 shape)
+$ fm-lock.sh status
+lock: stale (pid 1220 dead or not a harness)
+$ fm-lock.sh   (acquire)
+error: another live firstmate session holds the lock (pid 1220); operate read-only until resolved
+exit=1
+state/.lock now: 1220
+
+=== [FIX 1a233977] state/.lock pid=1220 (thread id inside a live Claude Code process - issue #9051 shape)
+$ fm-lock.sh status
+lock: stale (pid 1220 dead or not a harness)
+$ fm-lock.sh   (acquire)
+lock acquired: harness pid 1151989
+exit=0
+state/.lock now: 1151989
+
+=== [FIX 1a233977] state/.lock pid=1216 (thread-group leader of a live Claude Code process - real live owner)
+$ fm-lock.sh status
+lock: held by live harness pid 1216
+$ fm-lock.sh   (acquire)
+error: another live firstmate session holds the lock (pid 1216); operate read-only until resolved
+exit=1
+state/.lock now: 1216
+
+=== [FIX 1a233977] state/.lock pid=999999 (a pid that does not exist)
+$ fm-lock.sh status
+lock: stale (pid 999999 dead or not a harness)
+$ fm-lock.sh   (acquire)
+lock acquired: harness pid 1151989
+exit=0
+state/.lock now: 1151989
+

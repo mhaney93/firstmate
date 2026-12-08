@@ -1,0 +1,8 @@
+tests/fm-session-lock-ancestry.test.sh exit=1
+ok - session-lock: a thread id of a live process is reclaimable while a live leader still blocks
+ok - session-lock e2e: a version-named session under a harness-named daemon keeps its own lock
+not ok - the pty-host was not reparented to init after the daemon ended
+tests/fm-session-lock-ps-denied.test.sh exit=0
+ok - fm-procinfo.py fail-closed: macOS-only, skipped
+ok - trailing empty argv elements are dropped; interior empties and argument spaces survive
+ALL PASS
