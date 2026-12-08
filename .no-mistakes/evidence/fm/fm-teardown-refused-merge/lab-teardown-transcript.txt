@@ -1,0 +1,102 @@
+=== S1 baseline: local-only task pushed to a fork, no merge attempt recorded ===
+--- /tmp/fm-lab.llezoX/state/task-base.meta (last_merge_attempt):
+(no record / meta gone: present)
+$ bin/fm-teardown.sh task-base
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.llezoX
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown task-base complete (window firstmate:fm-task-base, worktree /tmp/fm-lab.llezoX/wt-task-base)
+Backlog: task-base just finished (this home keeps no markdown backlog at /tmp/fm-lab.llezoX/data/backlog.md). Update /tmp/fm-lab.llezoX/data/backlog.md - move task-base to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit 0]
+--- /tmp/fm-lab.llezoX/state/task-base.meta (last_merge_attempt):
+(no record / meta gone: removed)
+worktree still present
+
+=== S2: real fm-merge-local.sh refuses (no readiness head), then teardown refuses ===
+$ bin/fm-merge-local.sh task-ref
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: missing or malformed local done head for task task-ref; report readiness before approval
+[exit 1]
+--- /tmp/fm-lab.llezoX/state/task-ref.meta (last_merge_attempt):
+last_merge_attempt=refused 1796711364 fm-merge-local exit=1
+$ bin/fm-teardown.sh task-ref
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.llezoX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: the latest merge attempt for task task-ref was refused (recorded: 1796711364 fm-merge-local exit=1), and nothing shows its work landed since.
+Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+[exit 1]
+--- /tmp/fm-lab.llezoX/state/task-ref.meta (last_merge_attempt):
+last_merge_attempt=refused 1796711364 fm-merge-local exit=1
+worktree still present
+
+=== S3: report readiness head, real fm-merge-local.sh lands, teardown allows ===
+$ bin/fm-merge-local.sh task-ref
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+merged fm/task-ref into local main (1ed1a38afdd64f1dd1190424ce05c613ef571e5a -> 33b13d2) in /tmp/fm-lab.llezoX/projects/proj
+[exit 0]
+--- /tmp/fm-lab.llezoX/state/task-ref.meta (last_merge_attempt):
+last_merge_attempt=merged 1796711368 fm-merge-local
+local main: 33b13d2 task-ref work
+$ bin/fm-teardown.sh task-ref
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.llezoX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown task-ref complete (window firstmate:fm-task-ref, worktree /tmp/fm-lab.llezoX/wt-task-ref)
+Backlog: task-ref just finished (this home keeps no markdown backlog at /tmp/fm-lab.llezoX/data/backlog.md). Update /tmp/fm-lab.llezoX/data/backlog.md - move task-ref to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit 0]
+--- /tmp/fm-lab.llezoX/state/task-ref.meta (last_merge_attempt):
+(no record / meta gone: removed)
+worktree still present
+
+=== S4: refused merge, work landed on main out-of-band (no new attempt), teardown allows ===
+$ bin/fm-merge-local.sh task-oob
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: missing or malformed local done head for task task-oob; report readiness before approval
+[exit 1]
+--- /tmp/fm-lab.llezoX/state/task-oob.meta (last_merge_attempt):
+last_merge_attempt=refused 1796711373 fm-merge-local exit=1
+$ bin/fm-teardown.sh task-oob
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.llezoX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown task-oob complete (window firstmate:fm-task-oob, worktree /tmp/fm-lab.llezoX/wt-task-oob)
+Backlog: task-oob just finished (this home keeps no markdown backlog at /tmp/fm-lab.llezoX/data/backlog.md). Update /tmp/fm-lab.llezoX/data/backlog.md - move task-oob to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit 0]
+--- /tmp/fm-lab.llezoX/state/task-oob.meta (last_merge_attempt):
+(no record / meta gone: removed)
+
+=== S5: refused merge, teardown --force discards ===
+$ bin/fm-merge-local.sh task-frc
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: missing or malformed local done head for task task-frc; report readiness before approval
+[exit 1]
+--- /tmp/fm-lab.llezoX/state/task-frc.meta (last_merge_attempt):
+last_merge_attempt=refused 1796711380 fm-merge-local exit=1
+$ bin/fm-teardown.sh task-frc --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.llezoX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown task-frc complete (window firstmate:fm-task-frc, worktree /tmp/fm-lab.llezoX/wt-task-frc)
+Backlog: task-frc just finished (this home keeps no markdown backlog at /tmp/fm-lab.llezoX/data/backlog.md). Update /tmp/fm-lab.llezoX/data/backlog.md - move task-frc to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit 0]
+--- /tmp/fm-lab.llezoX/state/task-frc.meta (last_merge_attempt):
+(no record / meta gone: removed)
+worktree still present
+
+=== S6 adversarial: refused record then pushing branch again to fork (remote-only) still refuses ===
+$ bin/fm-merge-local.sh task-adv
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: missing or malformed local done head for task task-adv; report readiness before approval
+[exit 1]
+$ bin/fm-teardown.sh task-adv
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.llezoX
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: the latest merge attempt for task task-adv was refused (recorded: 1796711384 fm-merge-local exit=1), and nothing shows its work landed since.
+Re-run the merge on its own to see why it refused, land the work, or get the captain's explicit OK to discard, then --force.
+[exit 1]
+--- /tmp/fm-lab.llezoX/state/task-adv.meta (last_merge_attempt):
+last_merge_attempt=refused 1796711384 fm-merge-local exit=1
+
+lab removed: yes

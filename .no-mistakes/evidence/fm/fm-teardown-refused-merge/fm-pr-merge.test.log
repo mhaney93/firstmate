@@ -107,11 +107,3 @@ ok - fm-pr-merge retains --expected-head before and after a consented behind-bra
 ok - fm-pr-merge refuses failed updated checks immediately while other checks are pending
 ok - fm-pr-merge updates a green behind branch and merges only after the new head is green
 ok - fm-pr-merge refuses red GitHub checks and waives only a named --allow-red check
-ok - fm-pr-merge refuses a draft pull request and one with no boolean draft state
-ok - fm-pr-merge merges when a failed check run was replaced by a passing re-run
-ok - fm-pr-merge never lets a check run supersede a legacy status context
-ok - fm-pr-merge still refuses when a check's current run failed after an earlier pass
-ok - fm-pr-merge uses start order when the old success finishes last
-ok - fm-pr-merge supersedes an old cancellation that finishes last
-ok - fm-pr-merge keeps a check red while its re-run is still in flight
-ok - fm-pr-merge never lets one check's pass clear another check's failure

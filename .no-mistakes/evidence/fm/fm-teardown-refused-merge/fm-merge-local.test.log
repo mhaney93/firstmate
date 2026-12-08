@@ -1,4 +1,4 @@
-1..11
+1..13
 ok - two approved tasks with the same tree cannot roll back a successful landing
 ok - branch advance refuses, and restoring the reported X lands exactly X
 ok - missing, malformed and ambiguous done heads refuse without moving main
@@ -10,8 +10,7 @@ ok - ledger and teardown record the first done head without reacquiring or relea
 ok - control-locked done recording skips only the control lock and publishes the head once
 ok - each landing attempt records its outcome, replacing the previous one
 ok - a refused landing is recorded before the task control lock is released
+ok - a recorded base lands exactly the accepted done head there and refuses any other checkout branch
+ok - a same-named tag does not displace the recorded base branch it lands on
 FM_TEST_COMPLETE
-
-real	0m10.394s
-user	0m3.163s
-sys	0m2.876s
+exit=0
