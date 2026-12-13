@@ -1,0 +1,12 @@
+hidden-by-overrides (baseline minus worker):
+afk agent-skill-trigger-index ahoy ask-user-authority away-quiet-supervision bearings bootstrap-diagnostics firstmate-codexapp firstmate-orca firstmate-self-repo fmx-respond lavish-url process-event-sources project-management quiet quota-array-dispatch scout-completion secondmate-provisioning session-start-recovery ship-landing stow stuck-crewmate-recovery updatefirstmate validation-supervision 
+count hidden=24 list=24 identical=yes
+kept: firstmate-coding-guidelines
+kept: diagnostic-reasoning
+kept: captain-hold-lifecycle
+kept: harness-adapters
+kept: operational-home-layout
+kept: no-mistakes
+added in worker (should be empty): 
+fm_role_self_repo foreign-project-with-own-afk-skill rc=1 (nonzero => no overrides)
+fm_role_self_repo firstmate-clone rc=0 (0 => overrides)

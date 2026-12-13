@@ -1,0 +1,7 @@
+## with worker overrides: /stow
+Warning: claude.ai MCP servers blocked by enterprise policy: claude.ai Booking.com, claude.ai Otto Travel, claude.ai AWS Marketplace, claude.ai Vercel, claude.ai Play Sheet Music, claude.ai Figma
+Skill "stow" is disabled via skillOverrides. Remove the override from your settings to run it. If your organization set it, only an admin can remove it.
+exit=0
+## without overrides: /stow (first lines)
+Warning: claude.ai MCP servers blocked by enterprise policy: claude.ai Booking.com, claude.ai Otto Travel, claude.ai AWS Marketplace, claude.ai Vercel, claude.ai Play Sheet Music, claude.ai Figma
+Error: Reached max turns (1)
