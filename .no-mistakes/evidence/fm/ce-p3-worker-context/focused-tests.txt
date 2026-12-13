@@ -1,0 +1,4 @@
+ok - a claude crewmate launch carries the attribution-off policy in its own settings
+ok - keep-ai-trailers omits Claude attribution settings and the pane strip hooks
+ok - a claude ship or scout in a firstmate-repo worktree skips the root supervisor contract and the operator's memory index
+# all fm-spawn-dispatch-profile tests passed

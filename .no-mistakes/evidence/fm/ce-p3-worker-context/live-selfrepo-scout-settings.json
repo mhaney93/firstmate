@@ -1,0 +1,13 @@
+{
+  "feedbackDrafts": "off",
+  "claudeMdExcludes": [
+    "/tmp/fm-lab.zZrl15/pool/.treehouse/firstmate-9a4bda/1/firstmate/CLAUDE.md",
+    "/tmp/fm-lab.zZrl15/pool/.treehouse/firstmate-9a4bda/1/firstmate/AGENTS.md"
+  ],
+  "autoMemoryEnabled": false,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}
